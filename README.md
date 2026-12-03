@@ -35,3 +35,19 @@ flowchart LR
 | Folder | What It Covers | Tests |
 | :--- | :--- | :--- |
 | `01-event-frequency/` | Counting events with list scan vs `dict.get()` vs `Counter`, plus benchmark and notes | 5 passing |
+| `02-sliding-window/` | Fixed-size `O(n)` rolling mean (28.9x faster than slice sum) and variable two-pointer window | 6 passing |
+
+## Sliding Window Benchmark
+
+Rolling mean across `50,000` points with `window = 500` (`max float diff: 1.38e-12`):
+
+```mermaid
+flowchart LR
+    A["50,000 Points (window=500)"] --> B{"Method"}
+    B -->|"Re-sum slice O(n*k)"| C["112.02 ms"]
+    B -->|"Add entering, drop leaving O(n)"| D["3.88 ms (28.9x faster)"]
+```
+
+<p align="center">
+  <img src="docs/assets/sliding-window-benchmark.png" alt="Sliding window rolling mean benchmark" width="700">
+</p>
