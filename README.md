@@ -36,6 +36,23 @@ flowchart LR
 | :--- | :--- | :--- |
 | `01-event-frequency/` | Counting events with list scan vs `dict.get()` vs `Counter`, plus benchmark and notes | 5 passing |
 | `02-sliding-window/` | Fixed-size `O(n)` rolling mean (28.9x faster than slice sum) and variable two-pointer window | 6 passing |
+| `03-nested-json-flattener/` | Recursive + iterative stack JSON flattening past recursion limit, list `explode`, schema alignment & CSV export | 12 passing |
+
+## Nested JSON Flattener Benchmark
+
+Flattening `5,000` nested checkout API payloads (`14` columns/row) plus a `1,201`-level deep chain against Python's `1,000` recursion limit:
+
+```mermaid
+flowchart LR
+    A["Nested JSON Input"] --> B{"Method"}
+    B -->|"Naive Copy DFS"| C["75.08 ms (Crashes >1000 depth)"]
+    B -->|"Single-Pass DFS"| D["69.15 ms (Crashes >1000 depth)"]
+    B -->|"Iterative Stack + Guard"| E["75.61 ms batch | 1.22 ms at 1,201 depth"]
+```
+
+<p align="center">
+  <img src="docs/assets/nested-json-flattener-benchmark.png" alt="Nested JSON flattener benchmark" width="700">
+</p>
 
 ## Sliding Window Benchmark
 
